@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TECHN0VA — Ideas into digital realities</title>
+  <meta name="description" content="TECHN0VA is an independent creative technology identity exploring technology, innovation, digital experiences and the future.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://techn0va.store/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://techn0va.store/">
+  <meta property="og:title" content="TECHN0VA — Ideas into digital realities">
+  <meta property="og:description" content="An independent creative technology identity exploring technology, innovation, digital experiences and the future.">
+  <meta property="og:image" content="https://techn0va.store/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="assets/vendor/three-0.170.0.module.min.js">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('technova-theme');
+        if (t === 'light' || t === 'dark') d.dataset.theme = t;
+      } catch (e) {}
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced-motion');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#studio">Skip to content</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__word">TECHN0VA</span>
+      <span class="loader__bar"><span></span></span>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#home" aria-label="TECHN0VA — home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="currentColor"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity=".72"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#markGrad)">
+          <path d="M14.2 16 3 4.2V2.6h4.6L16 12.2Z"/>
+          <path d="M16 14.2 27.8 3h1.6v4.6L19.8 16Z" transform="rotate(0 16 16)"/>
+          <path d="M17.8 16 29 27.8v1.6h-4.6L16 19.8Z"/>
+          <path d="M16 17.8 4.2 29H2.6v-4.6L12.2 16Z"/>
+        </g>
+      </svg>
+      <span class="brand__word">TECHN0VA</span>
+    </a>
+    <span class="nav__divider" aria-hidden="true"></span>
+
+    <nav class="nav__links" aria-label="Main">
+      <a href="#home" data-section="home" aria-current="page">Home</a>
+      <a href="#studio" data-section="studio">Studio</a>
+      <a href="#work" data-section="work">Work</a>
+      <a href="#contact" data-section="contact">Contact</a>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+      <span class="theme-toggle__knob" aria-hidden="true"></span>
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+    </button>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="sr-only">Menu</span>
+      <span class="menu-btn__lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#home">Home</a>
+      <a href="#studio">Studio</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="mobile-menu__foot">TECHN0VA.STORE</p>
+  </div>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__atmos" aria-hidden="true">
+        <span class="atmos atmos--violet"></span>
+        <span class="atmos atmos--cyan"></span>
+        <span class="atmos atmos--core"></span>
+        <svg class="orbits" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="orbA" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#9b5cff" stop-opacity="0"/>
+              <stop offset=".35" stop-color="#9b5cff" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#9b5cff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="orbB" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#22e4ff" stop-opacity="0"/>
+              <stop offset=".6" stop-color="#7a5cff" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#22e4ff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="560" cy="560" rx="760" ry="300" transform="rotate(-24 560 560)" fill="none" stroke="url(#orbA)" stroke-width="1.2"/>
+          <ellipse cx="1060" cy="470" rx="560" ry="250" transform="rotate(-14 1060 470)" fill="none" stroke="url(#orbB)" stroke-width="1"/>
+        </svg>
+        <span class="floor"></span>
+      </div>
+
+      <div class="hero__fallback" aria-hidden="true"></div>
+      <canvas class="hero__canvas" id="glass" aria-hidden="true"></canvas>
+
+      <div class="hero__content">
+        <h1 class="wordmark" id="hero-title">
+          <span class="sr-only">TECHN0VA</span>
+          <span class="wordmark__line" aria-hidden="true"><span class="ch">T</span><span class="ch">E</span><span class="ch">C</span><span class="ch">H</span></span><span class="wordmark__line" aria-hidden="true"><span class="ch">N</span><span class="ch">0</span><span class="ch">V</span><span class="ch">A</span><sup class="tm">TM</sup></span>
+        </h1>
+        <p class="tagline"><span class="tagline__rule" aria-hidden="true"></span><span class="tagline__text">Ideas into digital realities</span><span class="tagline__rule" aria-hidden="true"></span></p>
+      </div>
+
+      <div class="hero__base">
+        <a class="scroll-cue" href="#studio"><span class="scroll-cue__dot" aria-hidden="true"></span>Scroll to explore</a>
+        <a class="hero__domain" href="https://techn0va.store">TECHN0VA.STORE</a>
+      </div>
+    </section>
+
+    <section class="section studio" id="studio" aria-labelledby="studio-title">
+      <div class="section__head reveal">
+        <span class="eyebrow">01 — Studio</span>
+        <h2 class="section__title" id="studio-title">An independent creative technology identity.</h2>
+      </div>
+      <div class="studio__body">
+        <p class="lead reveal">TECHN0VA explores technology, innovation and digital experiences, and what the future of each could feel like. Every project starts from one idea and is carried through to something you can see, touch and use.</p>
+        <ul class="principles">
+          <li class="reveal">
+            <span class="principles__num">A</span>
+            <h3>Explore</h3>
+            <p>Research new technology early, test it in the open and keep what earns its place.</p>
+          </li>
+          <li class="reveal">
+            <span class="principles__num">B</span>
+            <h3>Design</h3>
+            <p>Shape interfaces, motion and identity with the care of a product launch.</p>
+          </li>
+          <li class="reveal">
+            <span class="principles__num">C</span>
+            <h3>Build</h3>
+            <p>Ship fast, accessible, real-time experiences that run on everyday devices.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="section__head reveal">
+        <span class="eyebrow">02 — Work</span>
+        <h2 class="section__title" id="work-title">Fields of practice.</h2>
+      </div>
+      <ol class="fields">
+        <li class="field reveal">
+          <span class="field__num">01</span>
+          <h3 class="field__name">Immersive web</h3>
+          <p class="field__desc">Cinematic websites and launch pages built around one strong idea.</p>
+        </li>
+        <li class="field reveal">
+          <span class="field__num">02</span>
+          <h3 class="field__name">Real-time 3D</h3>
+          <p class="field__desc">WebGL scenes, shaders and interactive objects that run in the browser.</p>
+        </li>
+        <li class="field reveal">
+          <span class="field__num">03</span>
+          <h3 class="field__name">Interface design</h3>
+          <p class="field__desc">Product interfaces and design systems with considered motion.</p>
+        </li>
+        <li class="field reveal">
+          <span class="field__num">04</span>
+          <h3 class="field__name">Brand identity</h3>
+          <p class="field__desc">Wordmarks, visual languages and art direction for technology brands.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <span class="eyebrow reveal">03 — Contact</span>
+      <h2 class="contact__title reveal" id="contact-title">Have an idea?<br><span>Let’s make it real.</span></h2>
+      <a class="contact__mail reveal" href="mailto:hello@techn0va.store">
+        <span>hello@techn0va.store</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__copy">© 2026 TECHN0VA. All Rights Reserved.</p>
+    <div class="footer__right">
+      <ul class="social" id="social" aria-label="Social links"></ul>
+      <a class="footer__domain" href="https://techn0va.store">TECHN0VA.STORE</a>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
