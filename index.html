@@ -119,9 +119,16 @@
       <canvas class="hero__canvas" id="glass" aria-hidden="true"></canvas>
 
       <div class="hero__content">
+        <svg class="sr-only" aria-hidden="true">
+          <filter id="wordmark-liquid">
+            <feTurbulence id="liquidTurb" type="fractalNoise" baseFrequency="0.014 0.036" numOctaves="2" seed="3" result="noise"/>
+            <feDisplacementMap id="liquidDisp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </svg>
         <h1 class="wordmark" id="hero-title">
           <span class="sr-only">TECHN0VA</span>
           <span class="wordmark__line" aria-hidden="true"><span class="ch">T</span><span class="ch">E</span><span class="ch">C</span><span class="ch">H</span></span><span class="wordmark__line" aria-hidden="true"><span class="ch">N</span><span class="ch">0</span><span class="ch">V</span><span class="ch">A</span><sup class="tm">TM</sup></span>
+          <span class="wordmark__spark" aria-hidden="true"></span>
         </h1>
         <p class="tagline"><span class="tagline__rule" aria-hidden="true"></span><span class="tagline__text">Ideas into digital realities</span><span class="tagline__rule" aria-hidden="true"></span></p>
       </div>

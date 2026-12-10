@@ -95,7 +95,7 @@ function enter() {
   setTimeout(() => {
     root.classList.add('is-loaded');
     requestAnimationFrame(() => root.classList.add('is-entered'));
-    setTimeout(() => root.classList.add('is-settled'), 2600);
+    setTimeout(() => root.classList.add('is-settled'), 1500);
   }, reducedMotion.matches ? 0 : 350);
 }
 setProgress(.3);
@@ -107,8 +107,10 @@ setTimeout(enter, 3500); // hard cap: never block the page on the loader
   const wm = document.querySelector('.wordmark');
   if (!wm) return;
   const chars = [...wm.querySelectorAll('.ch')];
-  const state = chars.map(() => ({ y: 0, sx: 1, sy: 1, sk: 0, g: 0 }));
-  let hovering = false, px = 0.5, vx = 0, lastX = 0, raf = 0;
+  const turb = document.getElementById('liquidTurb');
+  const disp = document.getElementById('liquidDisp');
+  const state = chars.map(() => ({ y: 0, sx: 1, sy: 1, sk: 0, r: 0, g: 0 }));
+  let hovering = false, px = 0.5, vx = 0, lastX = 0, raf = 0, dispScale = 0;
 
   function step(now) {
     raf = 0;
@@ -117,40 +119,60 @@ setTimeout(enter, 3500); // hard cap: never block the page on the loader
     const rect = wm.getBoundingClientRect();
     const w = Math.max(rect.width, 1);
 
+    if (disp && turb) {
+      const targetScale = hovering ? Math.min(9, 4.5 + Math.abs(vx) * 140) : 0;
+      dispScale += (targetScale - dispScale) * (hovering ? 0.18 : 0.12);
+      if (dispScale > 0.08) {
+        moving = true;
+        wm.classList.add('is-hovering');
+        disp.setAttribute('scale', dispScale.toFixed(2));
+        const fx = (0.012 + Math.sin(now * 0.0025) * 0.003).toFixed(4);
+        const fy = (0.032 + Math.cos(now * 0.003) * 0.006).toFixed(4);
+        turb.setAttribute('baseFrequency', `${fx} ${fy}`);
+      } else {
+        dispScale = 0;
+        disp.setAttribute('scale', '0');
+        wm.classList.remove('is-hovering');
+      }
+    }
+
     chars.forEach((ch, i) => {
       const s = state[i];
-      let ty = 0, tsx = 1, tsy = 1, tsk = 0, tg = 0;
+      let ty = 0, tsx = 1, tsy = 1, tsk = 0, tr = 0, tg = 0;
       if (hovering && root.classList.contains('is-settled')) {
         const cr = ch.getBoundingClientRect();
         const cx = (cr.left + cr.width * 0.5 - rect.left) / w;
-        const dist = (cx - px) * 3.4;
+        const dist = (cx - px) * 2.8;
         const prox = Math.exp(-dist * dist);
-        const wave = Math.sin(now * 0.0075 - i * 0.65) * 0.35 + 0.65;
+        const wave = Math.sin(now * 0.006 - i * 0.65) * 0.35 + 0.65;
         const lift = prox * wave;
-        ty = -lift * (cr.height * 0.085);
-        tsy = 1 + lift * 0.13;
-        tsx = 1 - lift * 0.045;
-        tsk = Math.max(-7, Math.min(7, (cx - px) * -12 * prox + vx * 18 * prox));
+        ty = -lift * (cr.height * 0.14);
+        tsy = 1 + lift * 0.18;
+        tsx = 1 - lift * 0.06;
+        tsk = Math.max(-10, Math.min(10, (cx - px) * -14 * prox + vx * 24 * prox));
+        tr = Math.max(-3.5, Math.min(3.5, (cx - px) * 6 * prox));
         tg = prox;
       }
-      const k = hovering ? 0.22 : 0.12;
+      const k = hovering ? 0.2 : 0.11;
       s.y += (ty - s.y) * k;
       s.sx += (tsx - s.sx) * k;
       s.sy += (tsy - s.sy) * k;
       s.sk += (tsk - s.sk) * k;
+      s.r += (tr - s.r) * k;
       s.g += (tg - s.g) * k;
 
-      if (Math.abs(s.y) > 0.05 || Math.abs(s.sy - 1) > 0.001 || Math.abs(s.sk) > 0.02 || s.g > 0.005) moving = true;
-      else { s.y = 0; s.sx = 1; s.sy = 1; s.sk = 0; s.g = 0; }
+      if (Math.abs(s.y) > 0.05 || Math.abs(s.sy - 1) > 0.001 || Math.abs(s.sk) > 0.02 || Math.abs(s.r) > 0.01 || s.g > 0.005) moving = true;
+      else { s.y = 0; s.sx = 1; s.sy = 1; s.sk = 0; s.r = 0; s.g = 0; }
 
       ch.style.setProperty('--ly', `${s.y.toFixed(2)}px`);
       ch.style.setProperty('--lsx', s.sx.toFixed(4));
       ch.style.setProperty('--lsy', s.sy.toFixed(4));
       ch.style.setProperty('--lsk', `${s.sk.toFixed(2)}deg`);
+      ch.style.setProperty('--lr', `${s.r.toFixed(2)}deg`);
       ch.style.setProperty('--lg', s.g.toFixed(3));
     });
 
-    vx *= 0.82;
+    vx *= 0.84;
     if (moving) raf = requestAnimationFrame(step);
   }
 
